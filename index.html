@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Omoda Excellent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Omoda Excellent</title>
+<style>
+:root{color-scheme:dark;--bg:#080e19;--panel:#111c2c;--panel2:#162338;--line:#26364c;--muted:#8fa2ba;--text:#f2f6fc;--blue:#42b8ff;--cyan:#50e0d0;--green:#39d6a0;--red:#ff7185;--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#163454 0,transparent 42%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:100px}
+header{padding:22px 20px 12px;display:flex;justify-content:space-between;align-items:center}h1{font-size:26px;margin:0;letter-spacing:-.7px}h2{font-size:19px;margin:0 0 14px}h3{font-size:15px;margin:0 0 8px}.sub{color:var(--muted);font-size:12px;margin-top:5px}.pill{border:1px solid #29445f;background:#10243a;color:#8ed7ff;border-radius:99px;padding:7px 11px;font-size:11px}
+main{padding:8px 16px 24px;max-width:760px;margin:auto}.vehicle{background:linear-gradient(120deg,#12304b,#142238 65%,#172c3d);border:1px solid #29445f;border-radius:24px;padding:18px;margin-bottom:17px;position:relative;overflow:hidden}.vehicle:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #31506d;border-radius:50%;right:-60px;top:-75px;box-shadow:0 0 0 22px #ffffff05,0 0 0 44px #ffffff04}.vehname{font-size:18px;font-weight:700}.vehmeta{color:#9db3ca;font-size:12px;margin-top:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.metric,.card{background:linear-gradient(145deg,#142135,#101a29);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 10px 25px #0002}.metric .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}.metric .value{font-size:25px;font-weight:750;letter-spacing:-.8px;margin:8px 0 3px}.metric .hint{font-size:11px;color:#9aacc1}.accent{color:var(--cyan)}.section{margin:20px 0}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.link{color:var(--blue);font-size:12px;background:none;border:0;padding:4px}
+.barwrap{height:120px;display:flex;align-items:end;gap:8px;padding:8px 0 0}.barcol{flex:1;text-align:center;min-width:0}.bar{background:linear-gradient(180deg,#43c4ff,#2874bb);border-radius:8px 8px 3px 3px;min-height:3px;opacity:.9}.barlabel{font-size:10px;color:var(--muted);margin-top:7px}.barvalue{font-size:9px;color:#b8c7d8;margin-bottom:4px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b1422ed;backdrop-filter:blur(18px);border-top:1px solid #26364c;padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:5}nav button{border:0;background:none;color:#8295ad;font-size:10px;display:flex;flex-direction:column;gap:4px;align-items:center;padding:5px 10px}nav button b{font-size:20px;font-weight:500}nav button.active{color:var(--blue)}
+button.primary{background:linear-gradient(100deg,#168de0,#35b9ed);border:0;color:white;border-radius:15px;padding:13px 16px;font-weight:700;width:100%;font-size:14px;box-shadow:0 7px 18px #168de044}
+button.secondary{background:#1b2b40;border:1px solid #30465f;color:#dce8f5;border-radius:13px;padding:11px 13px;font-weight:600}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.listitem{padding:13px 0;border-bottom:1px solid #26364c}.listitem:last-child{border-bottom:0}.itemtitle{font-weight:650}.itemmeta{font-size:11px;color:var(--muted);margin-top:4px}.amount{font-weight:700;white-space:nowrap}.empty{color:var(--muted);font-size:13px;text-align:center;padding:22px 8px}
+.page{display:none}.page.active{display:block}
+label{display:block;font-size:12px;color:#a9bbcf;margin:12px 0 6px}input,select,textarea{width:100%;background:#0a1422;border:1px solid #30435b;border-radius:12px;color:#f2f6fc;padding:12px;font-size:15px;outline:none}input:focus,select:focus{border-color:#36a9ef}input[type=checkbox]{width:auto;accent-color:#39b7ff}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formactions{display:flex;gap:9px;margin-top:16px}.formactions>*{flex:1}.note{font-size:11px;color:var(--muted);line-height:1.5}.tag{font-size:10px;border-radius:7px;padding:4px 7px;background:#173c3a;color:#69e3c0}.danger{color:var(--red)}.progress{height:7px;background:#26364c;border-radius:9px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#31c6a3,#4abaff);border-radius:9px}
+@media(min-width:600px){main{padding-top:20px}.metric .value{font-size:29px}}
+</style>
+</head>
+<body>
+<header><div><h1>Omoda Excellent</h1><div class="sub">Aracının tüm masrafları, tek yerde.</div></div><span class="pill">● KİŞİSEL</span></header>
+<main>
+<section id="dashboard" class="page active">
+ <div class="vehicle"><div class="row"><div><div class="vehname" id="vehicleName">Chery Omoda 5 Excellent</div><div class="vehmeta" id="vehicleMeta">2023 · Benzin</div></div><span class="pill">AKTİF ARAÇ</span></div></div>
+ <div class="grid">
+  <div class="metric"><div class="label">Toplam yakıt gideri</div><div class="value" id="fuelTotal">₺0</div><div class="hint" id="fuelPeriod">Kayıt bulunmuyor</div></div>
+  <div class="metric"><div class="label">Ortalama tüketim</div><div class="value accent" id="consumption">—</div><div class="hint">L / 100 km · tam depo hesabı</div></div>
+  <div class="metric"><div class="label">Kilometre maliyeti</div><div class="value" id="kmCost">—</div><div class="hint">Yakıt gideri / takip edilen km</div></div>
+  <div class="metric"><div class="label">Toplam araç gideri</div><div class="value" id="allTotal">₺0</div><div class="hint">Yakıt + bakım + diğer</div></div>
+ </div>
+ <div class="section card"><div class="sectionhead"><h2>Aylık yakıt harcaması</h2><span class="pill">SON 6 AY</span></div><div id="chart" class="barwrap"></div></div>
+ <div class="section card"><div class="sectionhead"><h2>Son işlemler</h2><button class="link" onclick="showPage('history')">Tümünü gör</button></div><div id="recent"></div></div>
+ <button class="primary" onclick="showPage('addfuel')">＋ Yakıt dolumu ekle</button>
+</section>
+<section id="addfuel" class="page">
+ <div class="sectionhead"><h2>Yakıt dolumu ekle</h2><span class="pill">YAKIT</span></div>
+ <div class="card">
+  <div class="formgrid"><div><label>Tarih</label><input id="fDate" type="date"></div><div><label>Kilometre</label><input id="fOdo" type="number" inputmode="numeric" placeholder="Örn. 50461"></div></div>
+  <div class="formgrid"><div><label>Alınan litre</label><input id="fLiters" type="number" step=".01" inputmode="decimal" placeholder="Örn. 34.99"></div><div><label>Litre fiyatı (₺)</label><input id="fPrice" type="number" step=".01" inputmode="decimal" placeholder="Örn. 74.30"></div></div>
+  <label>Toplam ödeme (₺) <span class="note">Otomatik hesaplanır, istersen değiştirebilirsin.</span></label><input id="fTotal" type="number" step=".01" inputmode="decimal" placeholder="0">
+  <label style="display:flex;gap:9px;align-items:center"><input id="fFull" type="checkbox" checked> Depo tamamen dolduruldu</label>
+  <label>İstasyon / not</label><input id="fNote" placeholder="Örn. Shell, şehir içi">
+  <div class="formactions"><button class="secondary" onclick="showPage('dashboard')">Vazgeç</button><button class="primary" onclick="saveFuel()">Kaydet</button></div>
+  <p class="note">Gerçek tüketim, iki tam depo dolumu arasındaki kilometre ve alınan litre üzerinden hesaplanır. İlk dolum başlangıç kaydıdır.</p>
+ </div>
+</section>
+<section id="expenses" class="page">
+ <div class="sectionhead"><h2>Araç giderleri</h2><span class="pill">GİDER DEFTERİ</span></div>
+ <div class="card"><div class="grid"><div><div class="label">Yakıt</div><div class="value" id="eFuel">₺0</div></div><div><div class="label">Diğer giderler</div><div class="value" id="eOther">₺0</div></div></div></div>
+ <div class="card section"><h2>Yeni gider ekle</h2>
+ <div class="formgrid"><div><label>Tarih</label><input id="eDate" type="date"></div><div><label>Tutar (₺)</label><input id="eAmount" type="number" step=".01" inputmode="decimal" placeholder="0"></div></div>
+ <label>Kategori</label><select id="eCategory"><option>Bakım / servis</option><option>Lastik</option><option>Sigorta</option><option>Kasko</option><option>MTV / vergi</option><option>Muayene</option><option>Yıkama</option><option>Otopark / köprü / otoyol</option><option>Ceza</option><option>Diğer</option></select>
+ <label>Açıklama</label><input id="eNote" placeholder="Örn. 50.000 km bakımı">
+ <button class="primary" style="margin-top:15px" onclick="saveExpense()">Gideri kaydet</button></div>
+ <div class="card"><h2>Gider geçmişi</h2><div id="expenseList"></div></div>
+</section>
+<section id="history" class="page">
+ <div class="sectionhead"><h2>Yakıt geçmişi</h2><button class="link" onclick="showPage('addfuel')">＋ Ekle</button></div>
+ <div class="card"><div id="fuelList"></div></div>
+ <div class="card section"><h2>Veri güvenliği</h2><p class="note">Kayıtlar bu cihazın tarayıcısında saklanır. Telefon değiştirirken veya tarayıcı verilerini silmeden önce yedek al.</p><div class="formactions"><button class="secondary" onclick="backup()">Yedek indir</button><button class="secondary" onclick="document.getElementById('restoreFile').click()">Yedeği yükle</button></div><input id="restoreFile" type="file" accept="application/json" hidden onchange="restoreBackup(event)"></div>
+</section>
+<section id="manual" class="page">
+ <div class="sectionhead"><h2>Omoda 5 Kullanım Kılavuzu</h2><span class="pill">TÜRKÇE</span></div>
+ <div class="vehicle"><div class="vehname">2023 Omoda 5 Excellent</div><div class="vehmeta">Chery Türkçe Kullanıcı El Kitabı · Temmuz 2022 sürümü</div><p class="note" style="color:#b7c9dc">Bu el kitabı Omoda 5 model ailesi içindir. Donanım ve pazar farklılıkları nedeniyle bazı özellikler aracında bulunmayabilir. Kılavuz da bu konuda uyarı verir.</p><button class="primary" onclick="openManual(1)">↗ Tam kullanım kılavuzunu aç (PDF)</button></div>
+ <div class="card"><h2>Kılavuzda ara</h2><label>Örn. lastik basıncı, kablosuz şarj, bakım planı, TPMS, CarPlay</label><input id="manualSearch" type="search" placeholder="Konu veya kelime yaz..." oninput="searchManual()"><div id="manualResults" style="margin-top:10px"></div></div>
+ <div class="card section"><h2>Hızlı erişim</h2><div id="manualQuick"></div></div>
+ <p class="note">Arama, kullanım kılavuzunun içindekiler ve dizin başlıklarında çalışır. Bir sonucu seçtiğinde Chery'nin çevrimiçi PDF kılavuzu ilgili sayfadan açılır. Araçla ilgili bir sorunu bana yazdığında da bu kılavuzun ilgili bölümünü esas alarak yanıtlayabilirim.</p>
+ </section>
+<section id="settings" class="page">
+ <h2>Araç ve ayarlar</h2><div class="card">
+ <label>Araç adı / model</label><input id="sName" value="Chery Omoda 5 Excellent">
+ <div class="formgrid"><div><label>Model yılı</label><input id="sYear" type="number" value="2023"></div><div><label>Yakıt türü</label><select id="sType"><option>Benzin</option><option>Dizel</option><option>LPG</option><option>Hibrit</option><option>Elektrik</option></select></div></div>
+ <label>Başlangıç kilometresi (isteğe bağlı)</label><input id="sStart" type="number" placeholder="Örn. 50000">
+ <button class="primary" style="margin-top:15px" onclick="saveSettings()">Araç bilgilerini kaydet</button></div>
+ <div class="card section"><h2>Veri yönetimi</h2><p class="note">Veriler yalnızca bu tarayıcıda tutulur. Uygulamayı farklı cihazlarda eşitlemek için ileride bulut yedekleme eklenebilir.</p><button class="secondary" onclick="if(confirm('Tüm yakıt ve gider kayıtları silinsin mi?')){localStorage.removeItem(KEY);data=defaults();render()}">Tüm kayıtları sıfırla</button></div>
+</section>
+</main>
+<nav>
+ <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><b>⌂</b>Ana sayfa</button>
+ <button data-page="addfuel" onclick="showPage('addfuel')"><b>＋</b>Yakıt ekle</button>
+ <button data-page="expenses" onclick="showPage('expenses')"><b>▤</b>Giderler</button>
+ <button data-page="history" onclick="showPage('history')"><b>◷</b>Geçmiş</button>
+ <button data-page="manual" onclick="showPage('manual')"><b>▤</b>Kılavuz</button><button data-page="settings" onclick="showPage('settings')"><b>⚙</b>Araç</button>
+</nav>
+<script>
+const KEY='omoda-excellent-v1';
+const defaults=()=>({vehicle:{name:'Chery Omoda 5 Excellent',year:2023,type:'Benzin',start:0},fuel:[],expenses:[]});
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){data=defaults()}
+const $=id=>document.getElementById(id), money=n=>'₺'+(Number(n)||0).toLocaleString('tr-TR',{maximumFractionDigits:2}), num=n=>(Number(n)||0).toLocaleString('tr-TR',{maximumFractionDigits:2});
+function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);render()}
+function saveFuel(){let date=$('fDate').value,odo=+$('fOdo').value,liters=+$('fLiters').value,price=+$('fPrice').value,total=+$('fTotal').value||liters*price;if(!date||!odo||!liters||!price||odo<0){alert('Tarih, kilometre, litre ve litre fiyatını kontrol et.');return}if(data.fuel.some(x=>x.odo===odo)){alert('Bu kilometrede kayıt zaten var.');return}data.fuel.push({id:Date.now(),date,odo,liters,price,total,full:$('fFull').checked,note:$('fNote').value});data.fuel.sort((a,b)=>a.odo-b.odo);persist();$('fLiters').value='';$('fPrice').value='';$('fTotal').value='';$('fNote').value='';showPage('dashboard')}
+function saveExpense(){let amount=+$('eAmount').value;if(!amount||amount<0){alert('Geçerli bir tutar gir.');return}data.expenses.unshift({id:Date.now(),date:$('eDate').value||new Date().toISOString().slice(0,10),amount,category:$('eCategory').value,note:$('eNote').value});persist();$('eAmount').value='';$('eNote').value='';render()}
+function saveSettings(){data.vehicle={name:$('sName').value||'Aracım',year:+$('sYear').value||'',type:$('sType').value,start:+$('sStart').value||0};persist();render();alert('Araç bilgileri kaydedildi.')}
+function consumption(){let a=data.fuel.filter(x=>x.full).sort((x,y)=>x.odo-y.odo),lit=0,dist=0;for(let i=1;i<a.length;i++){let segment=data.fuel.filter(x=>x.odo>a[i-1].odo&&x.odo<=a[i].odo);lit+=segment.reduce((s,x)=>s+x.liters,0);dist+=a[i].odo-a[i-1].odo}return dist?{value:lit/dist*100,dist}:null}
+function render(){let v=data.vehicle; $('vehicleName').textContent=v.name;$('vehicleMeta').textContent=(v.year||'')+' · '+v.type;$('sName').value=v.name;$('sYear').value=v.year;$('sType').value=v.type;$('sStart').value=v.start||'';
+let ft=data.fuel.reduce((s,x)=>s+x.total,0),ot=data.expenses.reduce((s,x)=>s+x.amount,0),c=consumption();$('fuelTotal').textContent=money(ft);$('fuelPeriod').textContent=data.fuel.length+' dolum kaydı';$('consumption').textContent=c?num(c.value):'—';$('kmCost').textContent=c?money(ft/c.dist):'—';$('allTotal').textContent=money(ft+ot);$('eFuel').textContent=money(ft);$('eOther').textContent=money(ot);
+let months=[];for(let i=5;i>=0;i--){let d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);let key=d.toISOString().slice(0,7);months.push({key,label:d.toLocaleDateString('tr-TR',{month:'short'}),value:data.fuel.filter(x=>x.date.startsWith(key)).reduce((s,x)=>s+x.total,0)})}let max=Math.max(1,...months.map(x=>x.value));$('chart').innerHTML=months.map(m=>`<div class="barcol"><div class="barvalue">${m.value?Math.round(m.value/1000*10)/10+'k':''}</div><div class="bar" style="height:${Math.max(3,m.value/max*78)}px"></div><div class="barlabel">${m.label}</div></div>`).join('');
+const all=[...data.fuel.map(x=>({...x,type:'Yakıt',title:x.note||'Yakıt dolumu'})),...data.expenses.map(x=>({...x,type:x.category,title:x.note||x.category}))].sort((a,b)=>b.date.localeCompare(a.date));
+$('recent').innerHTML=all.slice(0,4).map(itemHTML).join('')||'<div class="empty">Henüz işlem yok. İlk yakıt dolumunu ekleyebilirsin.</div>';
+$('fuelList').innerHTML=[...data.fuel].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="listitem"><div class="row"><div><div class="itemtitle">${x.note||'Yakıt dolumu'} ${x.full?'<span class="tag">Tam depo</span>':''}</div><div class="itemmeta">${x.date} · ${num(x.odo)} km · ${num(x.liters)} L × ${money(x.price)}</div></div><div style="text-align:right"><div class="amount">${money(x.total)}</div><button class="link danger" onclick="delItem('fuel',${x.id})">Sil</button></div></div></div>`).join('')||'<div class="empty">Yakıt kaydı bulunmuyor.</div>';
+$('expenseList').innerHTML=data.expenses.map(x=>`<div class="listitem row"><div><div class="itemtitle">${x.category}</div><div class="itemmeta">${x.date} · ${x.note||'Açıklama yok'}</div></div><div style="text-align:right"><div class="amount">${money(x.amount)}</div><button class="link danger" onclick="delItem('expenses',${x.id})">Sil</button></div></div>`).join('')||'<div class="empty">Henüz gider eklenmedi.</div>';
+}
+function itemHTML(x){return `<div class="listitem row"><div><div class="itemtitle">${x.title}</div><div class="itemmeta">${x.date} · ${x.type}</div></div><div class="amount">${money(x.total??x.amount)}</div></div>`}
+function delItem(type,id){if(confirm('Bu kayıt silinsin mi?')){data[type]=data[type].filter(x=>x.id!==id);persist();render()}}
+function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ototakip-yedek.json';a.click();URL.revokeObjectURL(a.href)}
+function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.vehicle||!Array.isArray(d.fuel)||!Array.isArray(d.expenses))throw 0;data=d;persist();render();alert('Yedek başarıyla yüklendi.')}catch(err){alert('Yedek dosyası geçerli değil.')}};r.readAsText(f)}
+$('fDate').value=new Date().toISOString().slice(0,10);$('eDate').value=new Date().toISOString().slice(0,10);
+$('fLiters').addEventListener('input',()=>{$('fTotal').value=(+$('fLiters').value*+$('fPrice').value).toFixed(2)});$('fPrice').addEventListener('input',()=>{$('fTotal').value=(+$('fLiters').value*+$('fPrice').value).toFixed(2)});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+const MANUAL_URL='https://chery.com.tr/wp-content/uploads/el-kitaplari/chery-omoda-5-cc.pdf';
+const manualTopics=[
+['Gösterge paneli ve ekranlar',24],['Uyarı ve arıza lambaları',29],['Direksiyon ayarı',35],['Dış dikiz aynası',37],['Silecekler ve silecek lastiği',38],['Farlar ve dış aydınlatma',42],['İç aydınlatma ve eve kadar takip',45],['Akıllı far sistemi (IHC)',47],['Koltuklar ve koltuk ayarları',49],['Koltuk ısıtma ve havalandırma',52],['Emniyet kemerleri',53],['Anahtar ve anahtar pili',73],['Anahtarsız giriş',77],['Uzaktan çalıştırma',81],['Kapı kilitleri ve çocuk kilidi',82],['Elektrikli camlar',85],['Açılır tavan',89],['Ses sistemi',92],['Telefon bağlantısı',98],['Klima sistemi',101],['Kablosuz telefon şarjı',112],['USB ve priz bağlantıları',117],['Kaputun açılması',120],['Bagaj kapağı',121],['Yakıt deposu kapağı',125],['Motoru çalıştırma ve durdurma',131],['Benzin partikül filtresi (GPF)',133],['Otomatik şanzıman',134],['Elektrikli park freni (EPB)',139],['Auto Hold',141],['Fren sistemi',144],['Hız sabitleme sistemi',158],['Adaptif hız kontrolü (ACC)',160],['Şerit değiştirme uyarısı (LDW)',171],['Şerit takip / şerit önleme (LDP)',173],['Acil şerit tutma (ELK)',175],['Kör nokta uyarısı (BSD)',176],['Arka çapraz trafik uyarısı (RCTA)',177],['Otomatik acil fren (AEB) ve önden çarpışma uyarısı',178],['Trafik sıkışıklığı / entegre seyir (TJA / ICA)',182],['Lastik basıncı izleme (TPMS)',185],['Park görünümü ve 360 derece kamera',189],['Park sensörleri',194],['ABS ve ESP',197],['Lastik patlaması ve acil durum',204],['Motor soğutma suyu sıcaklığı',208],['Akü takviyesi / akü bitmesi',209],['Araç çalışmıyorsa',211],['Çekme işlemi',212],['Sigorta kutusu ve sigorta değişimi',215],['Normal bakım',222],['Motor yağı kontrolü',223],['Şanzıman yağı kontrolü',225],['Fren hidroliği kontrolü',226],['Soğutma sıvısı kontrolü',226],['Lastiklerin kontrolü ve rotasyonu',228],['Akü kontrolü',230],['Klima filtresi',230],['Silecek lastiği kontrolü',231],['İlk bakım bilgileri',234],['Bakım planı',235],['Teknik veriler',241],['Lastik ve tekerlek teknik özellikleri',250],['Yakıt sistemi teknik verileri',249]
+];
+function openManual(page){window.open(MANUAL_URL+'#page='+page,'_blank','noopener')}
+function norm(s){return s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i')}
+function manualItem(t){return `<div class="listitem row"><div><div class="itemtitle">${t[0]}</div><div class="itemmeta">Kılavuz sayfa ${t[1]}</div></div><button class="secondary" onclick="openManual(${t[1]})">Aç ↗</button></div>`}
+function searchManual(){let q=norm($('manualSearch').value.trim());let found=q?manualTopics.filter(t=>norm(t[0]).includes(q)):manualTopics.slice(0,10);$('manualResults').innerHTML=found.map(manualItem).join('')||'<div class="empty">Bu kelimeyle başlık bulunamadı. Farklı bir kelime deneyebilirsin.</div>'}
+$('manualQuick').innerHTML=manualTopics.filter(t=>[24,29,98,112,131,139,160,178,185,189,222,234,235].includes(t[1])).map(manualItem).join('');
+
+render();
+</script>
+</body></html>
